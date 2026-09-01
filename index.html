@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A data-driven Pokémon evolution advisor built from the supplied Pokémon dataset."
+    />
+    <title>EvoDex — Should I evolve this Pokémon?</title>
+    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#advisor">Skip to advisor</a>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="EvoDex home">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>EvoDex</span>
+      </a>
+      <p class="dataset-note"><span id="pokemon-count">811</span> Pokémon in the dataset</p>
+    </header>
+
+    <main id="advisor">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Pokémon evolution advisor</p>
+        <h1 id="page-title">Should I evolve<br /><span>this Pokémon?</span></h1>
+        <p class="hero-copy">
+          Choose a Pokémon and your goal. EvoDex compares its next evolution using the supplied data
+          and gives you a clear recommendation.
+        </p>
+
+        <form class="search-panel" id="pokemon-form">
+          <div class="field search-field">
+            <label for="pokemon-search">Choose a Pokémon</label>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+              </svg>
+              <input
+                id="pokemon-search"
+                name="pokemon"
+                list="pokemon-list"
+                placeholder="Try Bulbasaur, Eevee or Pikachu"
+                autocomplete="off"
+                required
+              />
+              <datalist id="pokemon-list"></datalist>
+            </div>
+          </div>
+
+          <div class="field goal-field">
+            <label for="goal-select">What matters most?</label>
+            <select id="goal-select" name="goal">
+              <option value="balanced">Overall strength</option>
+              <option value="offense">Attacking power</option>
+              <option value="defense">Defensive strength</option>
+              <option value="speed">Speed</option>
+              <option value="collection">Completing the evolution</option>
+            </select>
+          </div>
+
+          <button class="primary-button" type="submit">Check Pokémon</button>
+          <button class="random-button" id="random-button" type="button">Surprise me</button>
+        </form>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="result-shell" id="result" aria-live="polite" aria-busy="true">
+        <div class="loading-card">
+          <span class="loader" aria-hidden="true"></span>
+          <p>Loading Pokémon data…</p>
+        </div>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="method-title">A simple answer,<br />based on the data.</h2>
+        </div>
+        <ol class="method-steps">
+          <li><span>01</span><p>We identify the next Pokémon in the same evolution chain.</p></li>
+          <li><span>02</span><p>We compare HP, Attack, Defense, Special Attack, Special Defense and Speed.</p></li>
+          <li><span>03</span><p>We recommend the evolution that best matches your chosen goal.</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built from the supplied <strong>pokemon.csv</strong> dataset.</p>
+      <p>Images are shown only where image data is available.</p>
+    </footer>
+  </body>
+</html>
