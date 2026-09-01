@@ -321,7 +321,11 @@ elements.form.addEventListener("submit", (event) => {
 });
 
 elements.goal.addEventListener("change", () => {
-  if (selectedPokemon) renderResult(selectedPokemon);
+  if (selectedPokemon) {
+    const pendingSearch = elements.input.value;
+    renderResult(selectedPokemon);
+    elements.input.value = pendingSearch;
+  }
 });
 
 elements.random.addEventListener("click", () => {
