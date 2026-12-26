@@ -168,8 +168,25 @@ function buildRecommendation(entry, options, goal) {
     collection: "continuing the evolution chain",
   };
 
+  // The best next evolution can still be worse than the current Pokémon at the
+  // chosen goal (for example Scyther into Scizor for Speed), so compare the two.
+  const goalNames = { offense: "attacking power", defense: "defensive strength", speed: "Speed" };
+  const before = goalScore(entry, goal);
+  const after = goalScore(target, goal);
+
+  if (after < before) {
+    const change = statTotal(target) - statTotal(entry);
+    return {
+      answer: "NO",
+      color: "var(--red)",
+      title: `No — ${entry.displayName} is better at your goal now`,
+      detail: `Evolving into ${target.displayName} lowers its ${goalNames[goal] || "total stats"} from ${before} to ${after}. Its total stats ${change > 0 ? `go up by ${change}` : change < 0 ? `go down by ${-change}` : "stay the same"}.`,
+      target,
+    };
+  }
+
   return {
-    answer: options.length > 1 ? "YES" : "YES",
+    answer: "YES",
     color: "var(--green)",
     title: options.length > 1 ? `Yes — ${target.displayName} best matches your goal` : `Yes — evolve into ${target.displayName}`,
     detail: `Among the available next evolutions, this choice gives you ${goalLabels[goal]}.`,
@@ -263,7 +280,7 @@ function renderResult(entry) {
         <div class="stat-list">${renderStats(entry)}</div>
 
         <p class="section-label">${options.length > 1 ? "Choose a next evolution" : "Next evolution"}</p>
-        <div class="evolution-list">${renderEvolutionOptions(options, recommendation.target)}</div>
+        <div class="evolution-list">${renderEvolutionOptions(options, recommendation.answer === "YES" ? recommendation.target : null)}</div>
       </article>
     </div>`;
 
